@@ -3,6 +3,9 @@ package com.golfclub.tournament;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.math.BigDecimal;
+import com.golfclub.member.Member;
+import java.util.Set;
+import java.util.HashSet;
 
 @Entity
 public class Tournament {
@@ -16,6 +19,14 @@ public class Tournament {
     private String location;
     private BigDecimal entryFee;
     private BigDecimal cashPrizeAmount;
+
+    @ManyToMany
+    @JoinTable(
+            name = "tournament_members",
+            joinColumns = @JoinColumn(name = "tournament_id"),
+            inverseJoinColumns = @JoinColumn(name = "member_id")
+    )
+    private Set<Member> participatingMembers = new HashSet<>();
 
     public Long getId() {
         return id;
@@ -63,5 +74,13 @@ public class Tournament {
 
     public void setCashPrizeAmount(BigDecimal cashPrizeAmount) {
         this.cashPrizeAmount = cashPrizeAmount;
+    }
+
+    public Set<Member> getParticipatingMembers() {
+        return participatingMembers;
+    }
+
+    public void setParticipatingMembers(Set<Member> participatingMembers) {
+        this.participatingMembers = participatingMembers;
     }
 }
