@@ -1,4 +1,4 @@
-# Golf Club Management API — QAP 4
+# Golf Club Management API
 
 ## Project Overview
 
@@ -19,11 +19,16 @@ This project is a Spring Boot REST API for managing golf club members and tourna
 
 ## Database Design
 
-The application contains two main entities: Member and Tournament.
+Members can participate in multiple tournaments, and each tournament can have multiple members. This many-to-many relationship is managed by Hibernate through the `tournament_members` join table.
 
-A many-to-many relationship is used because a member can participate in multiple tournaments, and each tournament can have multiple participating members. Hibernate manages this relationship using a join table called `tournament_members`.
+```mermaid
+erDiagram
+    MEMBER ||--o{ TOURNAMENT_MEMBERS : registers
+    TOURNAMENT ||--o{ TOURNAMENT_MEMBERS : contains
+```
 
-The project uses a layered architecture consisting of entities, repositories, services and controllers.
+The application uses a layered architecture consisting of entities, repositories, services and controllers.
+
 
 ## API Endpoints
 
@@ -114,8 +119,10 @@ Another issue occurred when testing the tournament registration endpoint. Postma
 
 Docker Compose was used to allow other developers to run the application without needing access to my AWS RDS instance.
 
-## Project Status
+## Future Improvements
 
-The required REST API functionality, database relationships, AWS RDS connection and Docker support have been completed and tested manually.
-
-Full AWS application deployment and the optional CI/CD workflow were not implemented.
+- Add automated unit and integration tests.
+- Implement a CI/CD pipeline using GitHub Actions.
+- Deploy the API to AWS EC2.
+- Add authentication and authorization.
+  
